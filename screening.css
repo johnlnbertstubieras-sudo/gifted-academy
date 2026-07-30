@@ -1,0 +1,571 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fjalla+One&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --blue-deep:#0B3D91;
+  --blue-royal:#114BB8;
+  --blue-ink:#082a66;
+  --yellow:#FFCB2E;
+  --yellow-soft:#FFE499;
+  --ink:#14213D;
+  --paper:#FFFFFF;
+  --paper-soft:#F5F8FD;
+  --line:#E1E8F5;
+  --radius-lg:28px;
+  --radius-md:16px;
+  --radius-sm:10px;
+  --shadow-soft:0 20px 40px -20px rgba(11,61,145,.35);
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper-soft);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;margin-top:0;}
+a{text-decoration:none;color:inherit;}
+
+/* ---------- Top navbar (matches main site) ---------- */
+.site-header{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:50;
+  background:transparent !important;
+  box-shadow:none !important;
+  border:none !important;
+  border-bottom:none !important;
+  transition:background .3s ease, box-shadow .3s ease;
+}
+.site-header.scrolled{
+  background:transparent !important;
+  box-shadow:none !important;
+  border:none !important;
+  border-bottom:none !important;
+}
+.nav-bar{
+  background:transparent !important;
+}
+
+.nav-bar{
+  width:min(1100px, 92%);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 0;
+  position:relative;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#fff;
+  font-family:'Baloo 2',sans-serif;
+  font-weight:700;
+  font-size:18px;
+  text-shadow:0 1px 6px rgba(0,0,0,.35);
+  transition:color .3s ease, text-shadow .3s ease;
+}
+.site-header.scrolled .brand{
+  color:var(--blue-deep);
+  text-shadow:none;
+}
+.brand svg{width:34px;height:34px;flex-shrink:0;}
+.brand-logo{width:34px;height:34px;flex-shrink:0;object-fit:contain;}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:36px;
+  list-style:none;
+  margin:0;
+  padding:0;
+  font-family:'Fjalla One',sans-serif;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-size:15px;
+}
+.nav-links a{
+  color:#fff;
+  text-shadow:0 1px 6px rgba(0,0,0,.35);
+  padding-bottom:4px;
+  border-bottom:2px solid transparent;
+  transition:color .3s ease, text-shadow .3s ease, border-color .2s ease;
+}
+.site-header.scrolled .nav-links a{
+  color:var(--blue-royal);
+  text-shadow:none;
+}
+.nav-links a:hover,
+.nav-links a.active{border-color:var(--yellow);}
+
+.nav-toggle{
+  display:none;
+  background:none;
+  border:0;
+  font-size:26px;
+  line-height:1;
+  color:#fff;
+  cursor:pointer;
+  padding:4px 8px;
+}
+.site-header.scrolled .nav-toggle{color:var(--blue-deep);}
+
+.container{padding-top:90px;}
+
+.container{
+  width:min(1000px, 92%);
+  margin:30px auto 60px;
+}
+
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:26px 22px;
+  box-shadow:var(--shadow-soft);
+  margin-bottom:20px;
+}
+
+.hero-card{
+  background:linear-gradient(180deg,#1148ad,#0c3d99);
+  color:#fff;
+  border-radius:var(--radius-lg);
+  padding:40px 36px;
+  box-shadow:var(--shadow-soft);
+}
+.hero-card h1{
+  color:#fff;
+  font-size:clamp(26px,4vw,36px);
+  font-weight:800;
+  line-height:1.1;
+}
+.hero-card p{
+  color:var(--yellow-soft);
+  font-family:'Fjalla One',sans-serif;
+  font-size:clamp(14px,1.6vw,17px);
+  letter-spacing:.02em;
+  margin-bottom:0;
+  margin-top:10px;
+}
+.hero-card .muted{
+  color:#cbd5f5;
+  font-family:'Inter',sans-serif;
+  font-weight:400;
+}
+
+h2{
+  color:var(--blue-deep);
+  font-size:19px;
+}
+
+.muted{
+  color:#7b87a8;
+  margin-top:-6px;
+  font-size:13px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.field label,
+.questions label,
+.checkbox-list label{
+  display:block;
+  margin-bottom:8px;
+  font-weight:600;
+  font-size:13px;
+  color:var(--ink);
+}
+
+/* .field wraps every form control — needed as a positioning anchor for
+   the custom validation tooltip below. */
+.field{
+  position:relative;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+select{
+  width:100%;
+  padding:12px 14px;
+  margin-top:6px;
+  border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);
+  font-size:15px;
+  font-family:'Inter',sans-serif;
+  color:var(--ink);
+  background:#fff;
+  outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+
+input:focus,
+select:focus{
+  border-color:var(--blue-royal);
+  box-shadow:0 0 0 3px rgba(17,75,184,.15);
+}
+
+/* Red outline shown on a field once our custom "invalid" tooltip fires */
+input.field-error,
+select.field-error{
+  border-color:#e35b5b !important;
+  box-shadow:0 0 0 3px rgba(227,91,91,.15) !important;
+}
+
+.checkbox-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  margin-bottom:24px;
+}
+
+.checkbox-list label{
+  display:flex;align-items:center;gap:8px;
+  font-weight:500;
+  color:var(--ink);
+  background:var(--paper-soft);
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  padding:9px 16px;
+  cursor:pointer;
+  margin-bottom:0;
+}
+.checkbox-list input{accent-color:var(--blue-royal);}
+
+.questions{
+  display:grid;
+  gap:16px;
+}
+
+.meter-box{
+  margin-top:10px;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  background:var(--paper-soft);
+}
+
+.meter-labels{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  margin-bottom:8px;
+  color:#7b87a8;
+  font-weight:700;
+  font-family:'Fjalla One',sans-serif;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+.meter{
+  width:100%;
+  height:16px;
+  background:var(--line);
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.meter-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg, var(--yellow) 0%, var(--blue-royal) 100%);
+  transition:width .3s ease;
+}
+
+.score-text{
+  margin:14px 0 0;
+  font-weight:700;
+  color:var(--blue-deep);
+  font-size:14px;
+}
+
+/* ---------- Buttons (match main site) ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:22px;
+  width:100%;
+  padding:15px 34px;
+  border:0;
+  border-radius:999px;
+  background:var(--blue-royal);
+  color:#fff;
+  font-family:'Fjalla One',sans-serif;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow:0 12px 24px -10px rgba(5,6,36,.7);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0);}
+
+.secondary-btn{
+  display:inline-block;
+  padding:12px 20px;
+  border-radius:999px;
+  background:var(--paper-soft);
+  border:1.5px solid var(--line);
+  color:var(--blue-royal);
+  font-family:'Fjalla One',sans-serif;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-size:13px;
+  font-weight:600;
+  margin-top:14px;
+  transition:border-color .2s ease, transform .15s ease;
+}
+.secondary-btn:hover{border-color:var(--blue-royal);transform:translateY(-2px);}
+
+#confirmationBox{
+  border-left:4px solid var(--yellow);
+}
+#confirmationBox h2{
+  color:var(--blue-deep);
+}
+
+/* ---------- Alerts (form success / validation errors) ---------- */
+.alert{
+  border-radius:var(--radius-md);
+  padding:16px 20px;
+  margin-bottom:20px;
+  font-weight:600;
+  font-size:14px;
+}
+.alert-success{
+  background:#e9f7ef;
+  border:1.5px solid #34c37a;
+  color:#166a3e;
+}
+.alert-error{
+  background:#fdecec;
+  border:1.5px solid #e35b5b;
+  color:#9c2222;
+}
+.alert-error ul{
+  margin:6px 0 0;
+  padding-left:20px;
+  font-weight:500;
+}
+
+/* ---------- Navbar: always transparent, text switches to black on scroll ---------- */
+.site-header,
+.site-header.scrolled,
+.nav-bar,
+.nav-bar.scrolled{
+  background:transparent !important;
+  box-shadow:none !important;
+  border:none !important;
+}
+
+.site-header .brand,
+.nav-bar .brand{
+  color:#fff !important;
+  text-shadow:0 1px 6px rgba(0,0,0,.35) !important;
+}
+.site-header.scrolled .brand,
+.nav-bar.scrolled .brand{
+  color:#000 !important;
+  text-shadow:none !important;
+}
+
+.site-header .nav-links a,
+.nav-bar .nav-links a{
+  color:#fff !important;
+  text-shadow:0 1px 6px rgba(0,0,0,.35) !important;
+}
+.site-header.scrolled .nav-links a,
+.nav-bar.scrolled .nav-links a{
+  color:#000 !important;
+  text-shadow:none !important;
+}
+
+.site-header .nav-toggle,
+.nav-bar .nav-toggle{
+  color:#fff !important;
+  text-shadow:0 1px 6px rgba(0,0,0,.35) !important;
+}
+.site-header.scrolled .nav-toggle,
+.nav-bar.scrolled .nav-toggle{
+  color:#000 !important;
+  text-shadow:none !important;
+}
+
+.site-header .nav-student-link,
+.site-header .nav-admin-link,
+.nav-bar .nav-student-link,
+.nav-bar .nav-admin-link{
+  color:#fff !important;
+}
+.nav-bar.scrolled .nav-student-link,
+.nav-bar.scrolled .nav-admin-link{
+  color:#000 !important;
+}
+
+.nav-bar.scrolled .nav-admin-link{
+  border-left-color:rgba(0,0,0,.2) !important;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:720px){
+  .nav-toggle{display:block;}
+
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:calc(100% + 10px);
+    left:0;
+    right:0;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:14px;
+    background:var(--blue-deep);
+    border-radius:var(--radius-md);
+    box-shadow:var(--shadow-soft);
+    padding:18px 20px;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{color:#fff;text-shadow:none;}
+
+  .checkbox-list,
+  .grid{grid-template-columns:1fr;}
+}
+
+/* ---------- Parent/Guardian name field (first + last name) ---------- */
+.name-input-group{
+  display:flex;
+  gap:4px;
+  width:100%;
+}
+.name-input-group input[type="text"]{
+  flex:1 1 0;
+  min-width:0;
+  margin-top:6px;
+}
+
+@media (max-width:480px){
+  .name-input-group{
+    flex-direction:column;
+  }
+}
+
+/* ---------- Contact number field (country code + phone number) ---------- */
+.phone-input-group{
+  display:flex;
+  align-items:stretch;
+  gap:8px;
+  width:100%;
+}
+
+.field .phone-input-group select.phone-cc-select{
+  flex:0 0 110px;
+  width:110px !important;
+  max-width:110px;
+  box-sizing:border-box;
+  background:#fff;
+  border:1px solid #e3e8f4;
+  border-radius:var(--radius-sm) !important;
+  padding:12px 30px 12px 14px;
+  font-size:14px;
+  font-family:'Inter',sans-serif;
+  color:inherit;
+  appearance:none;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b87a8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 10px center;
+  background-size:14px;
+}
+
+.field .phone-input-group input[type="tel"]{
+  flex:1 1 auto;
+  width:auto !important;
+  min-width:0;
+  box-sizing:border-box;
+  padding:12px 14px;
+  border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);
+  font-size:15px;
+  font-family:'Inter',sans-serif;
+  color:var(--ink);
+  background:#fff;
+  outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.field .phone-input-group input[type="tel"]:focus{
+  border-color:var(--blue-royal);
+  box-shadow:0 0 0 3px rgba(17,75,184,.15);
+}
+
+.field .phone-landline-toggle{
+  display:none;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+  font-size:13px;
+  font-weight:500;
+  color:#7b87a8;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.field .phone-landline-toggle.visible{
+  display:inline-flex;
+}
+.field .phone-landline-toggle input[type="checkbox"]{
+  width:16px !important;
+  height:16px !important;
+  flex:0 0 auto;
+  margin:0;
+}
+
+/* ---------- Custom validation tooltip (replaces the native browser bubble) ---------- */
+.field-tooltip{
+  position:absolute;
+  top:100%;
+  left:16px;
+  z-index:30;
+  background:var(--ink);
+  color:#fff;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  padding:8px 12px;
+  border-radius:var(--radius-sm);
+  box-shadow:0 10px 24px -8px rgba(11,61,145,.45);
+  margin-top:10px;
+  max-width:280px;
+  line-height:1.4;
+  opacity:0;
+  transform:translateY(-4px);
+  pointer-events:none;
+  transition:opacity .15s ease, transform .15s ease;
+}
+.field-tooltip.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.field-tooltip::before{
+  content:'';
+  position:absolute;
+  top:-5px;
+  left:16px;
+  width:10px;
+  height:10px;
+  background:var(--ink);
+  transform:rotate(45deg);
+  border-radius:2px;
+}
+

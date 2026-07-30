@@ -1,0 +1,227 @@
+:root{
+  --sidebar-blue:#1B12D4;
+  --brand-blue:#114BB8;
+  --brand-blue-dark:#0B3A91;
+  --brand-yellow:#FFCB2E;
+  --ink:#1F2430;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:#F1F3F8;
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;
+}
+
+/* ---------- Shared sidebar / topbar chrome ---------- */
+.sidebar{
+  width:214px;
+  flex-shrink:0;
+  background:var(--sidebar-blue);
+  margin:18px 0 18px 18px;
+  border-radius:22px;
+  padding:26px 18px;
+  display:flex;
+  flex-direction:column;
+  min-height:calc(100vh - 36px);
+}
+.sidebar .brand-mark{
+  display:flex;
+  justify-content:center;
+  margin-bottom:22px;
+}
+.sidebar .brand-mark img{
+  width:74px;
+  height:74px;
+  object-fit:contain;
+}
+.sidebar .nav-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.sidebar .nav-list a{
+  display:block;
+  padding:12px 16px;
+  border-radius:999px;
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  font-size:.95rem;
+  transition:background .15s ease, color .15s ease;
+}
+.sidebar .nav-list a:hover{background:rgba(255,255,255,.12);}
+.sidebar .nav-list a.active{
+  background:var(--brand-yellow);
+  color:#1F2430;
+}
+.sidebar-footer{
+  margin-top:auto;
+  padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.25);
+  display:flex;
+  justify-content:center;
+}
+.logout-btn{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--brand-yellow);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#1F2430;
+  border:none;
+  cursor:pointer;
+}
+.logout-btn:hover{filter:brightness(1.05);}
+
+.main{
+  flex:1;
+  padding:24px 32px 32px;
+  min-width:0;
+}
+.topbar{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:16px;
+  margin-bottom:24px;
+}
+.icon-btn{
+  position:relative;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#fff;
+  border:1px solid #E3E7EF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#5a6472;
+  cursor:pointer;
+}
+.avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--brand-blue);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  text-decoration:none;
+  font-size:.95rem;
+}
+
+/* ---------- Calendar page ---------- */
+.cal-panel{
+  background:#fff;
+  border-radius:18px;
+  padding:28px 32px;
+  max-width:1000px;
+  margin:0 auto;
+  box-shadow:0 20px 40px -28px rgba(17,75,184,.35);
+}
+.cal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+.cal-header h1{
+  font-family:'Baloo 2',sans-serif;
+  font-size:1.4rem;
+  margin:0;
+}
+.cal-nav{display:flex; gap:8px;}
+.cal-nav a{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:1px solid #DADFE7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  color:var(--brand-blue-dark);
+  font-size:1.1rem;
+}
+.cal-nav a:hover{background:#F1F3F8;}
+
+table.cal-table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+table.cal-table th{
+  text-align:left;
+  font-size:.75rem;
+  color:#8a93a6;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  padding:8px 6px;
+  border-bottom:1px solid #E5E9F0;
+}
+table.cal-table td{
+  vertical-align:top;
+  border:1px solid #EEF1F6;
+  height:92px;
+  padding:6px;
+  font-size:.8rem;
+}
+table.cal-table td.out-of-month{
+  background:#FAFBFD;
+  color:#c3c9d4;
+}
+table.cal-table td.today{
+  background:#EEF3FF;
+}
+.day-num{
+  display:block;
+  font-weight:700;
+  margin-bottom:4px;
+}
+.pill{
+  display:block;
+  background:#EDEBFF;
+  color:var(--brand-blue-dark);
+  border-radius:6px;
+  padding:2px 6px;
+  font-size:.7rem;
+  margin-bottom:3px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.pill.live{
+  background:var(--brand-yellow);
+  color:#1F2430;
+  font-weight:700;
+}
+
+@media (max-width:900px){
+  body{flex-direction:column;}
+  .sidebar{
+    width:auto;
+    margin:12px;
+    min-height:auto;
+    flex-direction:row;
+    align-items:center;
+    gap:14px;
+    overflow-x:auto;
+  }
+  .sidebar .brand-mark{margin:0;}
+  .sidebar .nav-list{flex-direction:row;}
+  .sidebar-footer{margin-top:0; padding-top:0; border-top:none;}
+  .main{padding:16px;}
+  .cal-panel{padding:16px;}
+  table.cal-table td{height:70px; font-size:.7rem;}
+}

@@ -1,0 +1,127 @@
+/* ============================================================
+   Shared entrance + hover animation system
+   Applies site-wide via includes/header.php
+   ============================================================ */
+
+/* ---------- Scroll reveal (fade + pan up) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s cubic-bezier(.22,.9,.34,1),
+    transform 0.7s cubic-bezier(.22,.9,.34,1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-scale {
+  transform: scale(0.85) translateY(16px);
+}
+.reveal-scale.reveal-visible {
+  transform: scale(1) translateY(0);
+}
+
+/* ---------- Card / step hover lift ---------- */
+.step,
+.card,
+.form-shell,
+.student-card,
+.subject-row,
+.resume-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.step:hover,
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(17, 75, 184, 0.12);
+}
+
+.student-card:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- Button hover (shine sweep + lift) ---------- */
+.btn,
+button[type="submit"],
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn:hover,
+button[type="submit"]:hover,
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(17, 75, 184, 0.25);
+}
+
+.btn:active,
+button[type="submit"]:active,
+.btn-primary:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.btn::after,
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.btn:hover::after,
+.btn-primary:hover::after {
+  left: 130%;
+}
+
+/* ---------- Input focus polish ---------- */
+input, select, textarea {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* ---------- Dynamically-injected cards (admin dashboard) ----------
+   These are added to the DOM after load via JS, so they use a plain
+   CSS keyframe animation instead of scroll-triggered reveal. */
+@keyframes cardPopIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.dash-grid .student-card {
+  animation: cardPopIn 0.45s cubic-bezier(.22,.9,.34,1) both;
+}
+/* Stagger up to the first 20 cards; beyond that they just appear together */
+.dash-grid .student-card:nth-child(1)  { animation-delay: 0.02s; }
+.dash-grid .student-card:nth-child(2)  { animation-delay: 0.05s; }
+.dash-grid .student-card:nth-child(3)  { animation-delay: 0.08s; }
+.dash-grid .student-card:nth-child(4)  { animation-delay: 0.11s; }
+.dash-grid .student-card:nth-child(5)  { animation-delay: 0.14s; }
+.dash-grid .student-card:nth-child(6)  { animation-delay: 0.17s; }
+.dash-grid .student-card:nth-child(7)  { animation-delay: 0.20s; }
+.dash-grid .student-card:nth-child(8)  { animation-delay: 0.23s; }
+.dash-grid .student-card:nth-child(n+9) { animation-delay: 0.25s; }
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .step, .card, .form-shell, .student-card, .subject-row, .resume-card,
+  .btn, button[type="submit"], .btn-primary,
+  .btn::after, .btn-primary::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

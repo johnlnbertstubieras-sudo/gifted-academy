@@ -1,0 +1,265 @@
+/* ---------- Header / Nav ---------- */
+
+.site-header{
+    position:relative;
+    z-index:20;
+}
+
+.nav-bar{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:50;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:18px 5vw;
+
+    background:transparent;
+    box-shadow:none;
+    transition:background .3s ease, box-shadow .3s ease;
+}
+
+.nav-bar.scrolled{
+    background:transparent;
+}
+
+/* ---------- Brand ---------- */
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#fff;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:18px;
+
+    text-shadow:0 1px 6px rgba(0,0,0,.35);
+    transition:color .3s ease,text-shadow .3s ease;
+}
+
+.nav-bar.scrolled .brand{
+    color:#000;
+    text-shadow:none;
+}
+
+.brand img{
+    width:34px;
+    height:34px;
+    object-fit:contain;
+}
+
+/* ---------- Navigation ---------- */
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+
+    font-family:'Fjalla One',sans-serif;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-size:15px;
+}
+
+.nav-links a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#fff;
+    text-shadow:0 1px 6px rgba(0,0,0,.35);
+
+    padding-bottom:4px;
+    border-bottom:2px solid transparent;
+
+    transition:
+        color .3s ease,
+        text-shadow .3s ease,
+        border-color .2s ease,
+        opacity .2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    border-color:var(--yellow);
+}
+
+.nav-bar.scrolled .nav-links a{
+    color:#000;
+    text-shadow:none;
+}
+
+/* ---------- Student Login Icon ---------- */
+
+.nav-student-link{
+    width:40px;
+    height:40px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin-left:10px;
+    padding:0;
+
+    border-bottom:none !important;
+
+    opacity:.65;
+}
+
+.nav-student-link svg{
+    width:20px;
+    height:20px;
+}
+
+.nav-student-link:hover{
+    opacity:1;
+}
+
+/* ---------- Admin Login Icon ---------- */
+
+.nav-admin-link{
+    width:40px;
+    height:40px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin-left:-12px;
+    padding-left:16px;
+
+    border-left:1px solid rgba(255,255,255,.35);
+    border-bottom:none !important;
+
+    opacity:.65;
+}
+
+.nav-admin-link svg{
+    width:20px;
+    height:20px;
+}
+
+.nav-admin-link:hover{
+    opacity:1;
+}
+
+.nav-bar.scrolled .nav-admin-link{
+    border-left-color:rgba(0,0,0,.20);
+}
+
+/* ---------- Mobile ---------- */
+
+.nav-toggle{
+    display:none;
+    background:none;
+    border:0;
+    color:#fff;
+    font-size:26px;
+    cursor:pointer;
+    text-shadow:0 1px 6px rgba(0,0,0,.35);
+}
+
+.nav-bar.scrolled .nav-toggle{
+    color:#000;
+    text-shadow:none;
+}
+
+@media (max-width:720px){
+
+    .nav-links{
+        position:absolute;
+        top:64px;
+        right:5vw;
+
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+
+        background:var(--blue-deep);
+        border-radius:var(--radius-sm);
+        overflow:hidden;
+
+        box-shadow:var(--shadow-soft);
+    }
+
+    .nav-links.open{
+        display:flex;
+    }
+
+    .nav-links a{
+        justify-content:flex-start;
+        color:#fff;
+        text-shadow:none;
+        padding:14px 20px;
+        border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .nav-student-link,
+    .nav-admin-link{
+        width:auto;
+        height:auto;
+
+        margin:0;
+        padding:14px 20px;
+
+        border-left:none;
+    }
+
+    .nav-toggle{
+        display:block;
+    }
+}
+/* ---------- Login Icons ---------- */
+
+.nav-icons{
+    display:flex;
+    align-items:center;
+    gap:0;
+    margin-left:18px;
+}
+
+.nav-student-link,
+.nav-admin-link{
+    width:42px;
+    height:42px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#fff;
+    opacity:.65;
+
+    transition:opacity .2s ease;
+}
+
+.nav-student-link:hover,
+.nav-admin-link:hover{
+    opacity:1;
+}
+
+.nav-student-link{
+    border-bottom:none !important;
+}
+
+.nav-admin-link{
+    border-left:1px solid rgba(255,255,255,.35);
+    border-bottom:none !important;
+}
+
+.nav-bar.scrolled .nav-student-link,
+.nav-bar.scrolled .nav-admin-link{
+    color:#000;
+}
+
+.nav-bar.scrolled .nav-admin-link{
+    border-left-color:rgba(0,0,0,.18);
+}

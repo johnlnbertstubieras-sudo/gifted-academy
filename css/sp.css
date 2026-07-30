@@ -1,0 +1,90 @@
+/* Loaded together with css/sc.css (shared sidebar/topbar chrome).
+   This file only covers what's unique to student_profile.php. */
+
+.profile-header{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:#fff;
+  border-radius:18px;
+  padding:26px 32px;
+  max-width:900px;
+  margin:0 auto 20px;
+  box-shadow:0 20px 40px -28px rgba(17,75,184,.35);
+}
+.profile-avatar{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  background:var(--brand-blue);
+  color:#fff;
+  font-family:'Baloo 2',sans-serif;
+  font-size:1.6rem;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.profile-header h2{
+  font-family:'Baloo 2',sans-serif;
+  font-size:1.3rem;
+  margin:0 0 4px;
+}
+.profile-header .role{
+  margin:0 0 2px;
+  color:var(--brand-blue-dark);
+  font-weight:700;
+  font-size:.85rem;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.profile-header .student-no{
+  margin:0;
+  color:#8a93a6;
+  font-size:.85rem;
+}
+
+.info-panel{
+  background:#fff;
+  border-radius:18px;
+  padding:28px 32px;
+  max-width:900px;
+  margin:0 auto;
+  box-shadow:0 20px 40px -28px rgba(17,75,184,.35);
+}
+.info-panel h3{
+  font-family:'Baloo 2',sans-serif;
+  font-size:1.1rem;
+  margin:0 0 18px;
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:20px 24px;
+}
+.info-item .label{
+  display:block;
+  font-size:.78rem;
+  color:#8a93a6;
+  margin-bottom:4px;
+}
+.info-item .value{
+  display:block;
+  font-size:.92rem;
+  font-weight:600;
+  color:#1c2333;
+}
+
+@media (max-width:900px){
+  .profile-header{
+    flex-direction:column;
+    text-align:center;
+    padding:24px 18px;
+  }
+  .info-panel{padding:20px 18px;}
+  .info-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:520px){
+  .info-grid{grid-template-columns:1fr;}
+}
